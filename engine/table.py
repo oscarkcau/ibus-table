@@ -3136,8 +3136,8 @@ class TabEngine(IBus.EngineSimple): # type: ignore
 
     def _update_aux(self) -> None:
         '''Update Aux String in UI'''
-        if self._sg_mode_active:
-            return
+        #if self._sg_mode_active:
+        #    return
 
         aux_string = self.get_aux_strings()
         if self._candidates:

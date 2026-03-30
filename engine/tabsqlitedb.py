@@ -1225,7 +1225,7 @@ class TabSqliteDb:
             return []
         sqlstr = '''
         SELECT phrase, freq FROM main.suggestion WHERE phrase LIKE :prefix
-        ORDER BY length(phrase) DESC, freq DESC, phrase ASC;
+        ORDER BY freq DESC, phrase ASC;
         '''
         prefix_for_like = prefix + '%%'
         sqlargs = {'prefix': prefix_for_like}
@@ -1253,7 +1253,7 @@ class TabSqliteDb:
 
         return sorted(candidates,
                       key=lambda x: (
-                          - int(len(x[0])), # longest matches first!
+                          #- int(len(x[0])), # longest matches first!
                           -1*x[1],   # freq descending
                           code_point_function(x[0][0]),
                           code_point_function(x[0][1]),
